@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Urza Documentation - API docs, integration guides, and technical resources for solar panel monitoring." />
+    <title>Documentation | Urza - AI Solar Panel Management</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/urza-logo.svg" />
+
+    <link rel="stylesheet" href="css/shared/reset.css" />
+    <link rel="stylesheet" href="css/shared/variables.css" />
+    <link rel="stylesheet" href="css/shared/typography.css" />
+    <link rel="stylesheet" href="css/shared/utilities.css" />
+    <link rel="stylesheet" href="css/shared/buttons.css" />
+    <link rel="stylesheet" href="css/shared/cards.css" />
+    <link rel="stylesheet" href="css/shared/animations.css" />
+    <link rel="stylesheet" href="css/shared/responsive.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/documentation/documentation.css" />
+    <link rel="stylesheet" href="css/shared/page-common.css" />
+    <link rel="stylesheet" href="css/shared/page-transition.css" />
+    <link rel="stylesheet" href="css/shared/loading-screen.css" />
+    <link rel="stylesheet" href="css/shared/floating-cta.css" />
+    <link rel="stylesheet" href="css/fixes/no-flicker.css" />
+    <link rel="stylesheet" href="css/fixes/navbar-fixes.css" />
+    <link rel="stylesheet" href="css/fixes/floating-cta-smooth.css" />
+  </head>
+  <body>
+    <header id="site-navbar" data-component="navbar"></header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <h2 class="hero-heading">Documentation</h2>
+            <p class="hero-text">Complete guides, API references, and integration tutorials</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="container">
+          <div class="docs-grid">
+            <div class="docs-sidebar">
+              <h3>Quick Links</h3>
+              <nav class="docs-nav">
+                <a href="#getting-started">Getting Started</a>
+                <a href="#api-reference">API Reference</a>
+                <a href="#integration">Integration Guides</a>
+                <a href="#webhooks">Webhooks</a>
+                <a href="#sdk">SDK Libraries</a>
+                <a href="#faq">FAQ</a>
+              </nav>
+            </div>
+
+            <div class="docs-content">
+              <article id="getting-started" class="doc-section">
+                <h2>Getting Started</h2>
+                <p>Welcome to Urza's documentation. This guide will help you integrate our AI-powered solar monitoring platform into your systems.</p>
+                
+                <h3>Quick Setup</h3>
+                <div class="code-block">
+                  <pre><code>// Install the Urza SDK
+npm install @urza/sdk
+
+// Initialize the client
+const Urza = require('@urza/sdk');
+const client = new Urza({ apiKey: 'YOUR_API_KEY' });</code></pre>
+                </div>
+
+                <h3>Authentication</h3>
+                <p>All API requests require authentication using your API key. Include it in the Authorization header:</p>
+                <div class="code-block">
+                  <pre><code>Authorization: Bearer YOUR_API_KEY</code></pre>
+                </div>
+              </article>
+
+              <article id="api-reference" class="doc-section">
+                <h2>API Reference</h2>
+                
+                <div class="api-endpoint">
+                  <h3>GET /api/panels</h3>
+                  <p>Retrieve all solar panels in your installation.</p>
+                  <div class="code-block">
+                    <pre><code>curl -X GET https://api.urza.ai/v1/panels \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+                  </div>
+                </div>
+
+                <div class="api-endpoint">
+                  <h3>POST /api/analysis</h3>
+                  <p>Submit images for AI analysis.</p>
+                  <div class="code-block">
+                    <pre><code>curl -X POST https://api.urza.ai/v1/analysis \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -F "image=@panel.jpg" \
+  -F "panel_id=12345"</code></pre>
+                  </div>
+                </div>
+              </article>
+
+              <article id="integration" class="doc-section">
+                <h2>Integration Guides</h2>
+                <p>Step-by-step tutorials for integrating Urza with popular platforms:</p>
+                
+                <ul class="integration-list">
+                  <li>📊 <strong>Dashboard Integration</strong> - Embed Urza widgets in your control panel</li>
+                  <li>🔔 <strong>Slack Notifications</strong> - Receive alerts in your Slack workspace</li>
+                  <li>📧 <strong>Email Alerts</strong> - Configure automated email notifications</li>
+                  <li>🤖 <strong>IoT Devices</strong> - Connect sensors and cleaning robots</li>
+                </ul>
+              </article>
+
+              <article id="webhooks" class="doc-section">
+                <h2>Webhooks</h2>
+                <p>Configure webhooks to receive real-time notifications about panel status, cleaning schedules, and efficiency alerts.</p>
+                
+                <h3>Webhook Payload Example</h3>
+                <div class="code-block">
+                  <pre><code>{
+  "event": "efficiency_alert",
+  "timestamp": "2025-10-30T10:30:00Z",
+  "panel_id": "12345",
+  "efficiency_drop": "15%",
+  "recommended_action": "cleaning_required"
+}</code></pre>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/components/component-loader.js"></script>
+    <script src="js/shared/active-nav.js"></script>
+    <script src="js/shared/page-transition.js"></script>
+    <script src="js/shared/floating-cta.js"></script>
+    <script src="js/shared/config.js" defer></script>
+    <script src="js/shared/utils.js" defer></script>
+    <script src="js/components/navbar.js" defer></script>
+  </body>
+</html>

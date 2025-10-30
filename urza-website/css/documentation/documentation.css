@@ -1,0 +1,217 @@
+/* Documentation Page Styles */
+
+.page-hero {
+  padding: calc(120px + var(--spacing-4xl)) 0 var(--spacing-5xl) 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 60%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 70%);
+  animation: float 15s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-30px, 30px) rotate(5deg); }
+}
+
+.page-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.1;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.page-hero p {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  opacity: 0.95;
+  line-height: 1.7;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.docs-section {
+  padding: var(--spacing-5xl) 0;
+  background: linear-gradient(180deg, #fafbfc 0%, #f8fafc 50%, white 100%);
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--spacing-5xl);
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.docs-sidebar h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-blue);
+  margin-bottom: var(--spacing-lg);
+}
+
+.docs-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.docs-nav a {
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: #64748b;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  font-size: var(--text-sm);
+}
+
+.docs-nav a:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+  transform: translateX(4px);
+}
+
+.docs-content {
+  background: white;
+  padding: var(--spacing-5xl);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.doc-section {
+  margin-bottom: var(--spacing-5xl);
+  padding-bottom: var(--spacing-4xl);
+  border-bottom: 2px solid rgba(226, 232, 240, 0.6);
+}
+
+.doc-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.doc-section h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-blue);
+  margin-bottom: var(--spacing-lg);
+}
+
+.doc-section h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  color: #1e293b;
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.doc-section p {
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: var(--spacing-md);
+}
+
+.code-block {
+  background: #1e293b;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+  overflow-x: auto;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block code {
+  color: #e2e8f0;
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.api-endpoint {
+  background: #f8fafc;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid #667eea;
+  margin: var(--spacing-xl) 0;
+}
+
+.api-endpoint h3 {
+  color: #667eea;
+  margin-top: 0;
+}
+
+.integration-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.integration-list li {
+  padding: var(--spacing-md);
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  border-left: 3px solid #667eea;
+  color: #475569;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .docs-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+
+  .docs-sidebar {
+    position: static;
+  }
+
+  .docs-content {
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: calc(var(--spacing-4xl) + 100px) 0 var(--spacing-3xl) 0;
+  }
+
+  .docs-section {
+    padding: var(--spacing-4xl) 0;
+  }
+
+  .docs-content {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .code-block {
+    padding: var(--spacing-md);
+  }
+}
